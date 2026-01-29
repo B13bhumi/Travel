@@ -6,6 +6,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout Code') {
             steps {
                 checkout scm
@@ -24,6 +25,14 @@ pipeline {
             steps {
                 dir('frontend') {
                     sh 'npm run build'
+                }
+            }
+        }
+
+        stage('Unit Testing') {
+            steps {
+                dir('frontend') {
+                    sh 'npm test -- --watchAll=false'
                 }
             }
         }
