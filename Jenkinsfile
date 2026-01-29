@@ -1,22 +1,30 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'node18'
+    }
+
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com/B13bhumi/Travel.git'
+                checkout scm
             }
         }
 
-        stage('Install Frontend Dependencies') {
+        stage('Install Dependencies') {
             steps {
-                bat 'npm install'
+                dir('frontend') {
+                    sh 'npm install'
+                }
             }
         }
 
         stage('Build Frontend') {
             steps {
-                bat 'npm run build'
+                dir('frontend') {
+                    sh 'npm run build'
+                }
             }
         }
     }
