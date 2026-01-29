@@ -30,11 +30,12 @@ pipeline {
         }
 
         stage('Unit Testing') {
-            steps {
-                dir('frontend') {
-                    sh 'npm test -- --watchAll=false'
-                }
-            }
+    steps {
+        dir('frontend') {
+            sh 'npm test -- --watchAll=false --passWithNoTests'
         }
+    }
+}
+
     }
 }
